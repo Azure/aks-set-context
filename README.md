@@ -49,6 +49,16 @@ You must run [Azure/login](https://github.com/Azure/login) before this action.
 
 ### OIDC Authentication (recommended)
 
+For the OIDC examples on this page, grant `id-token: write` to the job that runs `azure/login` so it can request a GitHub OIDC token. Add this permission alongside any other permissions the job needs. For example, a job that also checks out the repository can use the following job-level permissions:
+
+```yaml
+permissions:
+  contents: read
+  id-token: write
+```
+
+Configure a [federated identity credential](https://learn.microsoft.com/en-us/azure/developer/github/connect-from-azure-openid-connect) for the workflow before running these steps.
+
 ```yaml
 - uses: azure/login@v2
   with:
